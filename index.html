@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tip Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/tipcalc.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-mark">
+        <div class="brand-icon">Tip</div>
+        <div>
+          <div class="brand-text-primary"></div>
+          <div class="brand-text-secondary">Tip Calculator</div>
+        </div>
+      </div>
+      <div class="mode-toggle">
+        <span>Mode</span>
+        <div class="mode-pill" id="modeToggle">
+          <div class="mode-pill-knob"></div>
+        </div>
+      </div>
+    </header>
+    <main class="layout-main">
+      <section class="panel" aria-label="Tip Calculator Inputs">
+        <h2 class="section-heading">Bill Details</h2>
+        <p class="section-subtitle">Enter your bill, pick a tip and decide whether to split it with friends or not!!</p>
+        <form id="tipForm" class="bill-form" novalidate>
+          <div class="input-grid">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="billAmount">Bill amount</label>
+                <span class="field-note"></span>
+              </div>
+              <div class="field-shell">
+                <span class="field-prefix">₹</span>
+                <input id="billAmount" name="billAmount" type="number" min="0" step="0.01" class="field-input" placeholder="0.00">
+              </div>
+              <div class="error-text" id="billError"></div>
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="partySize">Number of people</label>
+                <span class="field-note" id="partyLabelNote"></span>
+              </div>
+              <div class="field-shell">
+                <span class="field-prefix">👥</span>
+                <input id="partySize" name="partySize" type="number" min="1" step="1" class="field-input" placeholder="1">
+              </div>
+              <div class="error-text" id="partyError"></div>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row">
+              <span class="field-label">Tip percentage</span>
+              <span class="field-note">Choose or add custom</span>
+            </div>
+            <div class="tip-options" id="tipOptions">
+              <button type="button" class="tip-pill" data-tip="5">5%</button>
+              <button type="button" class="tip-pill" data-tip="10">10%</button>
+              <button type="button" class="tip-pill" data-tip="12.5">15%</button>
+              <button type="button" class="tip-pill" data-tip="15">20%</button>
+              <button type="button" class="tip-pill" data-tip="18">25%</button>
+              <div class="tip-pill tip-pill-input">
+                <input id="customTip" name="customTip" type="number" min="0" step="0.1" placeholder="Custom">
+                <span>%</span>
+              </div>
+            </div>
+            <div class="error-text" id="tipError"></div>
+          </div>
+          <div class="split-toggle">
+            <div>
+              <div class="split-label">Split bill</div>
+              <div class="split-status" id="splitStatus">You pay full amount</div>
+            </div>
+            <div class="split-switch" id="splitToggle">
+              <div class="split-switch-knob"></div>
+            </div>
+          </div>
+        </form>
+      </section>
+      <aside class="panel panel-compact" aria-label="Tip Calculator Results">
+        <div class="results-shell">
+          <div class="results-header">
+            <h2 class="results-title">Live Breakdown</h2>
+          </div>
+          <div class="results-grid">
+            <div class="metric-card">
+              <div class="metric-header">
+                <div class="metric-label">Per person</div>
+              </div>
+              <div class="metric-main">
+                <div class="metric-amount" id="perPersonTotal">
+                  <span>₹</span>0.00
+                </div>
+                <div class="metric-sub">
+                  <div id="perPersonTip">Tip: ₹0.00</div>
+                  <div class="fade-soft" id="perPersonBase">Base: ₹0.00</div>
+                </div>
+              </div>
+              <div class="metric-footer">
+                <div class="metric-pill" id="percentBadge">Tip: 0%</div>
+                <div id="effectivePerPerson" class="muted">0 people sharing</div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-header">
+                <div class="metric-label">Whole bill</div>
+                <div class="metric-chip">With tip</div>
+              </div>
+              <div class="metric-main">
+                <div class="metric-amount" id="totalBill">
+                  <span>₹</span>0.00
+                </div>
+                <div class="metric-sub">
+                  <div id="totalTip">Tip total: ₹0.00</div>
+                  <div class="fade-soft" id="billBase">Bill: ₹0.00</div>
+                </div>
+              </div>
+              <div class="summary-row">
+              </div>
+            </div>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="reset-btn" id="resetBtn">
+              <span>↻</span>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="./tipcalc.js"></script>
+</body>
+</html>
